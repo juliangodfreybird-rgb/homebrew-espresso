@@ -4,17 +4,16 @@ cask "espresso" do
 
   url "https://github.com/juliangodfreybird-rgb/Espresso/releases/download/v#{version}/Espresso-#{version}.zip"
   name "Espresso"
-  desc "Menu bar app that keeps your Mac awake"
+  desc "Menu bar app that keeps your computer awake"
   homepage "https://github.com/juliangodfreybird-rgb/Espresso"
 
-  depends_on macos: ">= :ventura"
+  depends_on macos: :ventura
 
   app "Espresso.app"
 
   # Espresso isn't notarized by Apple, so clear the download flag that would make macOS block it.
-  postflight do
-    system_command "/usr/bin/xattr",
-                   args: ["-dr", "com.apple.quarantine", "#{appdir}/Espresso.app"]
+  postflight_steps do
+    run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{appdir}}/Espresso.app"]
   end
 
   uninstall quit: "com.espresso.app"
